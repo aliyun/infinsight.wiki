@@ -25,7 +25,8 @@ Infinsight是面向微服务的监控系统，是一个无agent系统，所以�
 
 # 功能介绍
 Infinsight致力于为用户提供最简单最便捷的监控服务，并提供相关的配置模版以及配置脚本，通过默认配置，标准化模版，使用户无需进行复杂的配置，服务的特点如下：
-![1](https://github.com/aliyun/infinsight/raw/resource/png/wiki/preview.png)
+![1](https://github.com/aliyun/infinsight/raw/resource/png/readme/preview.png)
+---
 1. Infinsight是一个无agent系统，使用本地客户端对目标服务进行远程采集，所以Infinsight可以实现最小化单机部署。
 2. Infinsight是一个准实时系统，一方面可以以1秒为最小粒度进行高精度的数据采集，另一方面能够以很高的时效性展示系统的当前状态，目标服务任何细微的变化都可以在1秒以内通过可视化页面进行展示。
 3. Infinsight是一个高性能的服务，可以在单机规模对上万个进程进行监控（实际情况需要根据机器性能进行评估），数据查询性能为毫秒级
