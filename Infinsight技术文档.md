@@ -2,7 +2,7 @@
 
 ## 内部结构
 
-![](https://github.com/aliyun/infinsight/raw/develop/doc/constructure.png)
+![](https://github.com/aliyun/infinsight/raw/resource/png/wiki/constructure.png)
 
 Infinsight服务总体分为以下几个部分：
 
@@ -18,7 +18,7 @@ Infinsight是一个面向为服务的无agent监控系统，所以依赖于目�
 
 ## 组件介绍
 
-![](https://github.com/aliyun/infinsight/raw/develop/doc/components.jpeg)
+![](https://github.com/aliyun/infinsight/raw/resource/png/wiki/components.jpeg)
 
 如架构图所示，Inspector主要分为三个服务单元，每个服务单元中又细分成多个组件，其中：
 
@@ -97,7 +97,7 @@ TImeCache设计的核心思想为以下两点：
 * 数据按时间高效的自然淘汰
 
 #### TimeCache核心数据结构
-![](https://github.com/aliyun/infinsight/raw/develop/doc/timecache.png)
+![](https://github.com/aliyun/infinsight/raw/resource/png/wiki/timecache.png)
 
 TimeCache采用“分级”+“多级索引”的形式进行存储：
 
@@ -154,7 +154,7 @@ Infinsight的压缩过程设计，相比常规的数值存储方法，有以下�
 2. 采用浮点数、整数统一存储方式，将所有数值放大N倍转化为整数进行存储，不区分浮点数与整数的类型差别。虽然，由于所有数值均放大了N倍，但是由于GCD压缩方式的统一，所有倍无效放大的数值都会回归到原始数值，从而在不区分数据类型的情况下，依然可以保持较高的压缩率。
 
 #### 压缩流程
-![](https://github.com/aliyun/infinsight/raw/develop/doc/compression.jpeg)
+![](https://github.com/aliyun/infinsight/raw/resource/png/wiki/compression.jpeg)
 
 #### 长Key压缩
 长Key压缩主要针对数据监控项的存储，例如：systemInfo|voluntary context switches，由于每个实例，每分钟，都会进行一次数据存储，所以这么长的监控项本身就会占用大量的存储。为了降低监控项的存储开销，采用以下形式进行压缩：
@@ -175,7 +175,7 @@ run length encoding的压缩，指将n个相同的数值，变成一个数量加
 varint具体算法细节，参考google protobuf的文档说明：https://developers.google.com/protocol-buffers/docs/encoding
 
 #### 可变数值压缩
-![](https://github.com/aliyun/infinsight/raw/develop/doc/fix%20compression.jpeg)
+![](https://github.com/aliyun/infinsight/raw/resource/png/wiki/fix%20compression.jpeg)
 #### Diff压缩
 Diff压缩，将第一个值原样保存，后续值通过后值减前置，将原数组变为差值数组，从而达到压缩的目的。这种压缩算法对于单调递增的数据模型，通常会有很好的压缩效果    
 #### GCD压缩
@@ -183,7 +183,7 @@ GCD即最小公倍数，通过计算一批数据（60个）的最小公倍数，
 #### OD压缩
 OD即原点距离压缩，将离原点距离较近的负数变为正数，从而达到压缩的目的。OD压缩在数据中存在许多小负数的情况时，才能由很好的压缩效果，因为越小的负数，在无符号情况正数看来，其数值越大。
 
-![](https://github.com/aliyun/infinsight/raw/develop/doc/OD%20map.jpeg)
+![](https://github.com/aliyun/infinsight/raw/resource/png/wiki/OD%20map.jpeg)
 
 
 #### Simple8B压缩
@@ -195,7 +195,7 @@ selector-0为特殊标记，表示当前8字节用于指明后8字节中低60bit
 selector-1为空值标记，即专门针对空值进行处理，当flag为1是，低60个bit用于保存连续空值的数量
 映射表如图所示：
 
-![](https://github.com/aliyun/infinsight/raw/develop/doc/Simple8B%20flag%20table.jpeg)
+![](https://github.com/aliyun/infinsight/raw/resource/png/wiki/Simple8B%20flag%20table.jpeg)
 
 举例说明：
 如果需要保存的数值为60个1，那么对于simple8B压缩算法来说：
